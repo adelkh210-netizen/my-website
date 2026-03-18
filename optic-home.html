@@ -1,0 +1,1187 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>optic-vision.dz | منصة صحة العيون الأولى في الجزائر 🇩🇿</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0a7c6b;
+  --primary-dark: #054439;
+  --primary-light: #e8f8f5;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 50%, #99f6e4 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-animation::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(10, 124, 107, 0.03) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, -30px) rotate(120deg); }
+  66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+header.scrolled {
+  padding: 10px 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo i {
+  font-size: 32px;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo span {
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+nav a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+  z-index: -1;
+  border-radius: 50px;
+}
+
+nav a:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+nav a.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 40px 60px;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 1400px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text {
+  animation: slideInRight 1s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h1 span {
+  display: block;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-light);
+  -webkit-text-fill-color: var(--text-light);
+  margin-top: 10px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+  box-shadow: 0 10px 30px rgba(10, 124, 107, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(10, 124, 107, 0.4);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Hero Image */
+.hero-image {
+  position: relative;
+  animation: slideInLeft 1s ease;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+  filter: drop-shadow(0 30px 60px rgba(10, 124, 107, 0.2));
+  animation: floatImage 6s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Search Box */
+.search-container {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-xl);
+  margin-top: 40px;
+}
+
+.search-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr auto;
+  gap: 15px;
+  align-items: center;
+}
+
+.search-box select,
+.search-box input {
+  padding: 16px 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+}
+
+.search-box select:focus,
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(10, 124, 107, 0.1);
+}
+
+.search-box button {
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(10, 124, 107, 0.3);
+}
+
+/* Stats Section */
+.stats-section {
+  padding: 80px 40px;
+  background: white;
+}
+
+.stats-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, var(--primary-light), white);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-number {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--primary);
+  display: block;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--text-light);
+  margin-top: 5px;
+}
+
+/* Features Section */
+.features-section {
+  padding: 100px 40px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+}
+
+.section-header p {
+  font-size: 18px;
+  color: var(--text-light);
+}
+
+.features-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.feature-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 24px;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), #14b8a6);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  font-size: 36px;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: rotateY(360deg);
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--text-dark);
+}
+
+.feature-card p {
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* Doctors Preview */
+.doctors-section {
+  padding: 100px 40px;
+  background: white;
+}
+
+.doctors-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.doctor-card {
+  background: linear-gradient(135deg, #f8fafc, white);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  border: 1px solid #e2e8f0;
+}
+
+.doctor-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--primary);
+}
+
+.doctor-image {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  color: var(--primary);
+}
+
+.doctor-info {
+  padding: 25px;
+}
+
+.doctor-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.doctor-info p {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.rating {
+  display: flex;
+  gap: 3px;
+  color: #fbbf24;
+  margin-bottom: 15px;
+}
+
+.doctor-info .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* Stores Preview */
+.stores-section {
+  padding: 100px 40px;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 100px 40px;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  animation: movePattern 20s linear infinite;
+}
+
+@keyframes movePattern {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-section h2 {
+  font-size: 48px;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.cta-section p {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 40px;
+}
+
+.cta-section .btn {
+  background: white;
+  color: var(--primary);
+  font-size: 18px;
+  padding: 18px 40px;
+}
+
+.cta-section .btn:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* Footer */
+footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 60px 40px 30px;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand p {
+  color: #9ca3af;
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary-light);
+}
+
+.footer-links a {
+  display: block;
+  color: #9ca3af;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background: var(--primary);
+  transform: translateY(-5px);
+}
+
+.footer-bottom {
+  border-top: 1px solid #374151;
+  padding-top: 30px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero-text {
+    order: 2;
+  }
+  
+  .hero-image {
+    order: 1;
+  }
+  
+  .hero h1 {
+    font-size: 40px;
+  }
+  
+  .search-box {
+    grid-template-columns: 1fr;
+  }
+  
+  .features-grid,
+  .doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 15px 20px;
+  }
+  
+  nav {
+    display: none;
+  }
+  
+  .hero {
+    padding: 100px 20px 40px;
+  }
+  
+  .hero h1 {
+    font-size: 32px;
+  }
+  
+  .features-grid,
+  .doctors-grid,
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .social-links {
+    justify-content: center;
+  }
+}
+
+/* Scroll Animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<header id="header">
+  <div class="header-container">
+    <a href="optic-home.html" class="logo">
+      <i class="fas fa-eye"></i>
+      <span>optic-vision.dz</span>
+    </a>
+    <nav>
+      <a href="optic-home.html" class="active">الرئيسية</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="stores.html">محلات النظارات</a>
+      <a href="consultation.html">الاستشارات</a>
+      <a href="news.html">الأخبار</a>
+      <a href="login.html">تسجيل الدخول</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="badge">
+        <i class="fas fa-star"></i>
+        المنصة الأولى في الجزائر 🇩🇿
+      </div>
+      <h1>
+        منصة صحة العيون
+        <span>اكتشف أفضل الأطباء ومحلات النظارات في كل ولاية</span>
+      </h1>
+      <p>
+        نوفر لك تجربة فريدة للعثور على أفضل أطباء العيون ومحلات النظارات في الجزائر. 
+        احجز مواعيدك، استشر الأطباء، واطلب نظاراتك مع توصيل مجاني لجميع الولايات.
+      </p>
+      <div class="hero-buttons">
+        <a href="doctors.html" class="btn btn-primary">
+          <i class="fas fa-search"></i>
+          ابحث عن طبيب
+        </a>
+        <a href="stores.html" class="btn btn-secondary">
+          <i class="fas fa-store"></i>
+          تصفح المحلات
+        </a>
+      </div>
+      
+      <div class="search-container">
+        <div class="search-box">
+          <select id="stateSelect">
+            <option value="">🏙️ اختر الولاية</option>
+            <option value="16">الجزائر</option>
+            <option value="31">وهران</option>
+            <option value="25">قسنطينة</option>
+            <option value="05">باتنة</option>
+            <option value="23">عنابة</option>
+            <option value="06">بجاية</option>
+            <option value="15">تيزي وزو</option>
+            <option value="22">سيدي بلعباس</option>
+          </select>
+          <select id="serviceSelect">
+            <option value="">🔍 نوع الخدمة</option>
+            <option value="doctor">طبيب عيون</option>
+            <option value="store">محل نظارات</option>
+            <option value="consultation">استشارة طبية</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="ابحث باسم الطبيب أو المحل...">
+          <button onclick="performSearch()">
+            <i class="fas fa-search"></i>
+            بحث
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-image">
+      <img src="https://i.postimg.cc/2SzPzZDB/photo-5895689689144954063-y-removebg-preview.png" alt=" optic-vision">
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-card fade-in">
+      <span class="stat-number" data-target="500">0</span>
+      <span class="stat-label">طبيب عيون</span>
+    </div>
+    <div class="stat-card fade-in">
+      <span class="stat-number" data-target="1200">0</span>
+      <span class="stat-label">محل نظارات</span>
+    </div>
+    <div class="stat-card fade-in">
+      <span class="stat-number" data-target="58000">0</span>
+      <span class="stat-label">مستخدم نشط</span>
+    </div>
+    <div class="stat-card fade-in">
+      <span class="stat-number" data-target="48">0</span>
+      <span class="stat-label">ولاية</span>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="section-header fade-in">
+    <h2>مميزات منصتنا</h2>
+    <p>كل ما تحتاجه لصحة عيونك في مكان واحد</p>
+  </div>
+  
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <h3>أفضل الأطباء</h3>
+      <p>تصفح قائمة شاملة بأفضل أطباء العيون في كل ولاية مع تقييمات حقيقية من المرضى</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <i class="fas fa-glasses"></i>
+      </div>
+      <h3>محلات معتمدة</h3>
+      <p>اكتشف محلات النظارات المعتمدة مع عروض حصرية وإمكانية الشراء أونلاين</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <i class="fas fa-comments"></i>
+      </div>
+      <h3>استشارات طبية</h3>
+      <p>تواصل مباشرة مع أطباء متخصصين واحصل على استشارتك الطبية بسرية تامة</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <h3>حجز مواعيد</h3>
+      <p>احجز موعدك مع الطبيب بكل سهولة واطلع على المواعيد المتاحة فوراً</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <h3>توصيل مجاني</h3>
+      <p>اطلب نظاراتك أونلاين واحصل على توصيل مجاني لجميع الولايات الجزائرية</p>
+    </div>
+    
+    <div class="feature-card fade-in">
+      <div class="feature-icon">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <h3>ضمان الجودة</h3>
+      <p>جميع المنتجات والخدمات مضمونة 100% مع إمكانية الإرجاع خلال 14 يوم</p>
+    </div>
+  </div>
+</section>
+
+<section class="doctors-section">
+  <div class="section-header fade-in">
+    <h2>أفضل الأطباء هذا الشهر</h2>
+    <p>تصفح قائمة الأطباء الأكثر تقييماً من المرضى</p>
+  </div>
+  
+  <div class="doctors-grid">
+    <div class="doctor-card fade-in">
+      <div class="doctor-image">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="doctor-info">
+        <h3>د. أحمد بن علي</h3>
+        <p><i class="fas fa-map-marker-alt"></i> الجزائر العاصمة</p>
+        <p>أخصائي جراحة العيون</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <a href="doctors.html" class="btn btn-primary">عرض الملف</a>
+      </div>
+    </div>
+    
+    <div class="doctor-card fade-in">
+      <div class="doctor-image">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="doctor-info">
+        <h3>د. سامية خالد</h3>
+        <p><i class="fas fa-map-marker-alt"></i> وهران</p>
+        <p>أخصائية أمراض العيون</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <a href="doctors.html" class="btn btn-primary">عرض الملف</a>
+      </div>
+    </div>
+    
+    <div class="doctor-card fade-in">
+      <div class="doctor-image">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="doctor-info">
+        <h3>د. كريم زيدان</h3>
+        <p><i class="fas fa-map-marker-alt"></i> قسنطينة</p>
+        <p>استشاري طب العيون</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <a href="doctors.html" class="btn btn-primary">عرض الملف</a>
+      </div>
+    </div>
+    
+    <div class="doctor-card fade-in">
+      <div class="doctor-image">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="doctor-info">
+        <h3>د. ليلى مراد</h3>
+        <p><i class="fas fa-map-marker-alt"></i> باتنة</p>
+        <p>أخصائية بصريات</p>
+        <div class="rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <a href="doctors.html" class="btn btn-primary">عرض الملف</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>ابدأ رحلتك نحو صحة أفضل لعيونك</h2>
+    <p>انضم إلى آلاف المستخدمين الذين يثقون بنا للعناية بصحة عيونهم</p>
+    <a href="login.html" class="btn btn-primary">
+      <i class="fas fa-user-plus"></i>
+      سجل مجاناً الآن
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3><i class="fas fa-eye"></i> optic-vision.dz</h3>
+      <p>منصتك الموثوقة لصحة العيون في الجزائر. نربطك بأفضل الأطباء ومحلات النظارات في كل ولاية.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <a href="optic-home.html">الرئيسية</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="stores.html">محلات النظارات</a>
+      <a href="news.html">الأخبار</a>
+    </div>
+    
+    <div class="footer-links">
+      <h4>الخدمات</h4>
+      <a href="consultation.html">استشارة طبية</a>
+      <a href="doctors.html">حجز موعد</a>
+      <a href="stores.html">شراء نظارات</a>
+      <a href="#">التوصيل</a>
+    </div>
+    
+    <div class="footer-links">
+      <h4>تواصل معنا</h4>
+      <a href="mailto:contact@optic-vision.dz">contact@optic-vision.dz</a>
+      <a href="tel:+213550000000">+213 550 00 00 00</a>
+      <a href="#">الجزائر العاصمة</a>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2026 optic-vision.dz - جميع الحقوق محفوظة 🇩🇿</p>
+  </div>
+</footer>
+
+<script>
+// Header scroll effect
+window.addEventListener('scroll', function() {
+  const header = document.getElementById('header');
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// Counter animation
+const counters = document.querySelectorAll('.stat-number');
+const speed = 200;
+
+const animateCounters = () => {
+  counters.forEach(counter => {
+    const target = +counter.getAttribute('data-target');
+    const count = +counter.innerText;
+    const inc = target / speed;
+    
+    if (count < target) {
+      counter.innerText = Math.ceil(count + inc);
+      setTimeout(animateCounters, 20);
+    } else {
+      counter.innerText = target.toLocaleString();
+    }
+  });
+};
+
+// Intersection Observer for animations
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      
+      if (entry.target.classList.contains('stat-number')) {
+        animateCounters();
+      }
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Search function
+function performSearch() {
+  const state = document.getElementById('stateSelect').value;
+  const service = document.getElementById('serviceSelect').value;
+  const search = document.getElementById('searchInput').value;
+  
+  if (!service) {
+    alert('الرجاء اختيار نوع الخدمة');
+    return;
+  }
+  
+  let url = '';
+  switch(service) {
+    case 'doctor':
+      url = 'doctors.html';
+      break;
+    case 'store':
+      url = 'stores.html';
+      break;
+    case 'consultation':
+      url = 'consultation.html';
+      break;
+  }
+  
+  window.location.href = url;
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>'''
+

@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأطباء | optic-vision.dz</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0a7c6b;
+  --primary-dark: #054439;
+  --primary-light: #e8f8f5;
+  --accent: #f59e0b;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 50%, #99f6e4 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.logo i { font-size: 32px; }
+
+nav { display: flex; gap: 8px; }
+
+nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover { background: var(--primary-light); color: var(--primary); }
+nav a.active { background: var(--primary); color: white; }
+
+/* Page Header */
+.page-header {
+  padding: 140px 40px 60px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.page-header h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.page-header p {
+  font-size: 20px;
+  opacity: 0.9;
+  position: relative;
+}
+
+/* Filter Section */
+.filter-section {
+  padding: 40px;
+  background: white;
+  margin: -30px auto 40px;
+  max-width: 1200px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  z-index: 10;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.filter-group select,
+.filter-group input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(10, 124, 107, 0.1);
+}
+
+.filter-btn {
+  padding: 14px 30px;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(10, 124, 107, 0.3);
+}
+
+/* Results Count */
+.results-info {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.results-count {
+  font-size: 18px;
+  color: var(--text-light);
+}
+
+.results-count span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.sort-select {
+  padding: 10px 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+}
+
+/* Doctors Grid */
+.doctors-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.doctor-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.doctor-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+}
+
+.doctor-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--accent);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 10;
+}
+
+.doctor-badge.verified {
+  background: #10b981;
+}
+
+.doctor-image {
+  height: 220px;
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.doctor-image i {
+  font-size: 100px;
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.doctor-info {
+  padding: 25px;
+}
+
+.doctor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.doctor-header h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fef3c7;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.rating i {
+  color: #f59e0b;
+  font-size: 14px;
+}
+
+.rating span {
+  font-weight: 700;
+  color: #92400e;
+  font-size: 14px;
+}
+
+.specialty {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.location {
+  color: var(--text-light);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.doctor-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.meta-item i {
+  color: var(--primary);
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background: #f0fdf4;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.availability.available {
+  color: #166534;
+}
+
+.availability i {
+  color: #22c55e;
+}
+
+.doctor-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  font-family: 'Tajawal', sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 124, 107, 0.3);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+}
+
+.modal-overlay.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #e5e7eb;
+  color: var(--text-dark);
+}
+
+.modal h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: var(--text-dark);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(10, 124, 107, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.time-slot {
+  padding: 10px;
+  text-align: center;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.time-slot:hover,
+.time-slot.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.time-slot.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f3f4f6;
+}
+
+.modal .btn-primary {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+}
+
+/* Footer */
+footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 60px 40px 30px;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand p {
+  color: #9ca3af;
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary-light);
+}
+
+.footer-links a {
+  display: block;
+  color: #9ca3af;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid #374151;
+  padding-top: 30px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .doctors-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .doctors-container {
+    grid-template-columns: 1fr;
+    padding: 0 20px 60px;
+  }
+  
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-header h1 {
+    font-size: 32px;
+  }
+  
+  .filter-section {
+    margin: -20px 20px 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <a href="optic-home.html" class="logo">
+      <i class="fas fa-eye"></i>
+      <span>optic-vision.dz</span>
+    </a>
+    <nav>
+      <a href="optic-home.html">الرئيسية</a>
+      <a href="doctors.html" class="active">الأطباء</a>
+      <a href="stores.html">محلات النظارات</a>
+      <a href="consultation.html">الاستشارات</a>
+      <a href="news.html">الأخبار</a>
+      <a href="login.html">تسجيل الدخول</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <h1><i class="fas fa-user-md"></i> ابحث عن طبيبك</h1>
+  <p>أفضل أطباء العيون في جميع ولايات الجزائر</p>
+</section>
+
+<section class="filter-section">
+  <div class="filter-grid">
+    <div class="filter-group">
+      <label>الولاية</label>
+      <select id="stateFilter">
+        <option value="">جميع الولايات</option>
+        <option value="الجزائر">الجزائر العاصمة</option>
+        <option value="وهران">وهران</option>
+        <option value="قسنطينة">قسنطينة</option>
+        <option value="باتنة">باتنة</option>
+        <option value="عنابة">عنابة</option>
+        <option value="بجاية">بجاية</option>
+        <option value="تيزي وزو">تيزي وزو</option>
+        <option value="سيدي بلعباس">سيدي بلعباس</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>التخصص</label>
+      <select id="specialtyFilter">
+        <option value="">جميع التخصصات</option>
+        <option value="جراحة العيون">جراحة العيون</option>
+        <option value="أمراض العيون">أمراض العيون</option>
+        <option value="بصريات">بصريات</option>
+        <option value="طب عيون الأطفال">طب عيون الأطفال</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>التقييم</label>
+      <select id="ratingFilter">
+        <option value="">أي تقييم</option>
+        <option value="5">5 نجوم</option>
+        <option value="4">4+ نجوم</option>
+        <option value="3">3+ نجوم</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>البحث</label>
+      <input type="text" id="searchFilter" placeholder="ابحث باسم الطبيب...">
+    </div>
+    
+    <button class="filter-btn" onclick="filterDoctors()">
+      <i class="fas fa-filter"></i>
+      تصفية
+    </button>
+  </div>
+</section>
+
+<div class="results-info">
+  <div class="results-count">
+    تم العثور على <span id="resultsCount">0</span> طبيب
+  </div>
+  <select class="sort-select" id="sortSelect" onchange="sortDoctors()">
+    <option value="rating">الأعلى تقييماً</option>
+    <option value="experience">الأكثر خبرة</option>
+    <option value="name">الاسم أبجدياً</option>
+  </select>
+</div>
+
+<section class="doctors-container" id="doctorsContainer">
+  <!-- Doctors will be loaded here -->
+</section>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    <h2><i class="fas fa-calendar-check"></i> حجز موعد</h2>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label>الطبيب</label>
+        <input type="text" id="modalDoctorName" readonly>
+      </div>
+      
+      <div class="form-group">
+        <label>التاريخ</label>
+        <input type="date" id="appointmentDate" required>
+      </div>
+      
+      <div class="form-group">
+        <label>الوقت المتاح</label>
+        <div class="time-slots" id="timeSlots">
+          <div class="time-slot" onclick="selectTime(this)">09:00</div>
+          <div class="time-slot" onclick="selectTime(this)">10:00</div>
+          <div class="time-slot" onclick="selectTime(this)">11:00</div>
+          <div class="time-slot" onclick="selectTime(this)">14:00</div>
+          <div class="time-slot" onclick="selectTime(this)">15:00</div>
+          <div class="time-slot" onclick="selectTime(this)">16:00</div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="أدخل اسمك الكامل" required>
+      </div>
+      
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" placeholder="05XX XX XX XX" required>
+      </div>
+      
+      <div class="form-group">
+        <label>ملاحظات (اختياري)</label>
+        <textarea placeholder="أي ملاحظات خاصة..."></textarea>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-check"></i>
+        تأكيد الحجز
+      </button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3><i class="fas fa-eye"></i> optic-vision.dz</h3>
+      <p>منصتك الموثوقة لصحة العيون في الجزائر.</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <a href="optic-home.html">الرئيسية</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="stores.html">المحلات</a>
+    </div>
+    <div class="footer-links">
+      <h4>الخدمات</h4>
+      <a href="consultation.html">استشارة طبية</a>
+      <a href="doctors.html">حجز موعد</a>
+    </div>
+    <div class="footer-links">
+      <h4>تواصل معنا</h4>
+      <a href="mailto:contact@optic-vision.dz">contact@optic-vision.dz</a>
+      <a href="tel:+213550000000">+213 550 00 00 00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 optic-vision.dz - جميع الحقوق محفوظة 🇩🇿</p>
+  </div>
+</footer>
+
+<script>
+// Extended doctors data
+const doctorsData = [
+  {
+    id: 1,
+    name: "د. أحمد بن علي",
+    specialty: "جراحة العيون",
+    state: "الجزائر",
+    rating: 5,
+    reviews: 128,
+    experience: 15,
+    price: "3000 دج",
+    available: true,
+    verified: true,
+    image: "fa-user-md"
+  },
+  {
+    id: 2,
+    name: "د. سامية خالد",
+    specialty: "أمراض العيون",
+    state: "وهران",
+    rating: 4.8,
+    reviews: 96,
+    experience: 12,
+    price: "2500 دج",
+    available: true,
+    verified: true,
+    image: "fa-user-md"
+  },
+  {
+    id: 3,
+    name: "د. كريم زيدان",
+    specialty: "بصريات",
+    state: "قسنطينة",
+    rating: 4.9,
+    reviews: 156,
+    experience: 18,
+    price: "2000 دج",
+    available: false,
+    verified: true,
+    image: "fa-user-md"
+  },
+  {
+    id: 4,
+    name: "د. ليلى مراد",
+    specialty: "طب عيون الأطفال",
+    state: "باتنة",
+    rating: 5,
+    reviews: 89,
+    experience: 10,
+    price: "2800 دج",
+    available: true,
+    verified: true,
+    image: "fa-user-md"
+  },
+  {
+    id: 5,
+    name: "د. نادية فخار",
+    specialty: "جراحة العيون",
+    state: "الجزائر",
+    rating: 4.7,
+    reviews: 74,
+    experience: 8,
+    price: "3500 دج",
+    available: true,
+    verified: false,
+    image: "fa-user-md"
+  },
+  {
+    id: 6,
+    name: "د. يوسف بن عمر",
+    specialty: "أمراض العيون",
+    state: "عنابة",
+    rating: 4.6,
+    reviews: 52,
+    experience: 6,
+    price: "2200 دج",
+    available: true,
+    verified: true,
+    image: "fa-user-md"
+  },
+  {
+    id: 7,
+    name: "د. فاطمة الزهراء",
+    specialty: "بصريات",
+    state: "بجاية",
+    rating: 4.9,
+    reviews: 112,
+    experience: 14,
+    price: "1800 دج",
+    available: true,
+    verified: true,
+    image: "fa-user-md"
+  },
+  {
+    id: 8,
+    name: "د. رشيد عمراني",
+    specialty: "جراحة العيون",
+    state: "تيزي وزو",
+    rating: 4.5,
+    reviews: 43,
+    experience: 9,
+    price: "3200 دج",
+    available: false,
+    verified: false,
+    image: "fa-user-md"
+  },
+  {
+    id: 9,
+    name: "د. أمينة بوعلام",
+    specialty: "أمراض العيون",
+    state: "سيدي بلعباس",
+    rating: 4.8,
+    reviews: 67,
+    experience: 11,
+    price: "2400 دج",
+    available: true,
+    verified: true,
+    image: "fa-user-md"
+  }
+];
+
+let filteredDoctors = [...doctorsData];
+
+function renderDoctors(doctors) {
+  const container = document.getElementById('doctorsContainer');
+  const countElement = document.getElementById('resultsCount');
+  
+  countElement.textContent = doctors.length;
+  
+  if (doctors.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column: 1/-1; text-align: center; padding: 60px;">
+        <i class="fas fa-search" style="font-size: 64px; color: #d1d5db; margin-bottom: 20px;"></i>
+        <h3 style="color: #6b7280; margin-bottom: 10px;">لا توجد نتائج</h3>
+        <p style="color: #9ca3af;">جرب تغيير معايير البحث</p>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = doctors.map(doctor => `
+    <div class="doctor-card">
+      ${doctor.verified ? '<span class="doctor-badge verified"><i class="fas fa-check-circle"></i> موثق</span>' : ''}
+      ${!doctor.available ? '<span class="doctor-badge" style="background: #ef4444;">مشغول</span>' : ''}
+      
+      <div class="doctor-image">
+        <i class="fas ${doctor.image}"></i>
+      </div>
+      
+      <div class="doctor-info">
+        <div class="doctor-header">
+          <h3>${doctor.name}</h3>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <span>${doctor.rating}</span>
+          </div>
+        </div>
+        
+        <p class="specialty">${doctor.specialty}</p>
+        <p class="location"><i class="fas fa-map-marker-alt"></i> ${doctor.state}</p>
+        
+        <div class="doctor-meta">
+          <span class="meta-item"><i class="fas fa-briefcase"></i> ${doctor.experience} سنة</span>
+          <span class="meta-item"><i class="fas fa-comment"></i> ${doctor.reviews} تقييم</span>
+          <span class="meta-item"><i class="fas fa-tag"></i> ${doctor.price}</span>
+        </div>
+        
+        <div class="availability ${doctor.available ? 'available' : ''}">
+          <i class="fas fa-circle"></i>
+          ${doctor.available ? 'مواعيد متاحة غداً' : 'المواعيد ممتلئة'}
+        </div>
+        
+        <div class="doctor-actions">
+          <button class="btn btn-primary" onclick="openBookingModal('${doctor.name}')" ${!doctor.available ? 'disabled style="opacity: 0.5;"' : ''}>
+            <i class="fas fa-calendar-plus"></i> احجز الآن
+          </button>
+          <a href="#" class="btn btn-secondary">
+            <i class="fas fa-user"></i> الملف
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterDoctors() {
+  const state = document.getElementById('stateFilter').value;
+  const specialty = document.getElementById('specialtyFilter').value;
+  const rating = document.getElementById('ratingFilter').value;
+  const search = document.getElementById('searchFilter').value.toLowerCase();
+  
+  filteredDoctors = doctorsData.filter(doctor => {
+    const matchState = !state || doctor.state === state;
+    const matchSpecialty = !specialty || doctor.specialty === specialty;
+    const matchRating = !rating || doctor.rating >= parseFloat(rating);
+    const matchSearch = !search || doctor.name.toLowerCase().includes(search);
+    
+    return matchState && matchSpecialty && matchRating && matchSearch;
+  });
+  
+  sortDoctors();
+}
+
+function sortDoctors() {
+  const sortType = document.getElementById('sortSelect').value;
+  
+  let sorted = [...filteredDoctors];
+  
+  switch(sortType) {
+    case 'rating':
+      sorted.sort((a, b) => b.rating - a.rating);
+      break;
+    case 'experience':
+      sorted.sort((a, b) => b.experience - a.experience);
+      break;
+    case 'name':
+      sorted.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      break;
+  }
+  
+  renderDoctors(sorted);
+}
+
+function openBookingModal(doctorName) {
+  document.getElementById('modalDoctorName').value = doctorName;
+  document.getElementById('bookingModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('appointmentDate').min = today;
+}
+
+function closeModal() {
+  document.getElementById('bookingModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+  document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+}
+
+function selectTime(element) {
+  if (element.classList.contains('disabled')) return;
+  
+  document.querySelectorAll('.time-slot').forEach(slot => slot.classList.remove('selected'));
+  element.classList.add('selected');
+}
+
+// Form submission
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const selectedTime = document.querySelector('.time-slot.selected');
+  if (!selectedTime) {
+    alert('الرجاء اختيار وقت الموعد');
+    return;
+  }
+  
+  alert('تم حجز موعدك بنجاح! ✅\\nسيتم إرسال تأكيد عبر رسالة نصية.');
+  closeModal();
+  this.reset();
+});
+
+// Close modal on overlay click
+document.getElementById('bookingModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
+// Initialize
+renderDoctors(doctorsData);
+</script>
+
+</body>
+</html>'''
+

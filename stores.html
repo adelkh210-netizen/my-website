@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محلات النظارات | optic-vision.dz</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary: #0a7c6b;
+  --primary-dark: #054439;
+  --primary-light: #e8f8f5;
+  --accent: #f59e0b;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --white: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 50%, #99f6e4 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+}
+
+/* Header */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.logo i { font-size: 32px; }
+
+nav { display: flex; gap: 8px; }
+
+nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover { background: var(--primary-light); color: var(--primary); }
+nav a.active { background: var(--primary); color: white; }
+
+/* Cart Button */
+.cart-btn {
+  position: relative;
+  background: var(--primary-light);
+  color: var(--primary);
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 18px;
+}
+
+.cart-btn:hover { background: var(--primary); color: white; }
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ef4444;
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Page Header */
+.page-header {
+  padding: 140px 40px 60px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.page-header h1 {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.page-header p {
+  font-size: 20px;
+  opacity: 0.9;
+  position: relative;
+}
+
+/* Filter Section */
+.filter-section {
+  padding: 40px;
+  background: white;
+  margin: -30px auto 40px;
+  max-width: 1200px;
+  border-radius: 24px;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  z-index: 10;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.filter-group select,
+.filter-group input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(10, 124, 107, 0.1);
+}
+
+.filter-btn {
+  padding: 14px 30px;
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(10, 124, 107, 0.3);
+}
+
+/* Stores Container */
+.stores-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.store-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.4s ease;
+}
+
+.store-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+}
+
+.store-image {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.store-image i {
+  font-size: 80px;
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.store-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #10b981;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.store-badge.featured {
+  background: var(--accent);
+}
+
+.store-info {
+  padding: 25px;
+}
+
+.store-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.store-header h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fef3c7;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.rating i {
+  color: #f59e0b;
+  font-size: 14px;
+}
+
+.rating span {
+  font-weight: 700;
+  color: #92400e;
+  font-size: 14px;
+}
+
+.store-type {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.location {
+  color: var(--text-light);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.store-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.feature-tag {
+  background: #f3f4f6;
+  color: var(--text-light);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.feature-tag i {
+  color: var(--primary);
+}
+
+.store-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  font-family: 'Tajawal', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #14b8a6);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 124, 107, 0.3);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Cart Sidebar */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  left: -400px;
+  width: 400px;
+  height: 100%;
+  background: white;
+  box-shadow: var(--shadow-xl);
+  z-index: 3000;
+  transition: left 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.active {
+  left: 0;
+}
+
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2999;
+  display: none;
+}
+
+.cart-overlay.active {
+  display: block;
+}
+
+.cart-header {
+  padding: 25px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-header h3 {
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: color 0.3s ease;
+}
+
+.cart-close:hover {
+  color: var(--text-dark);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.cart-empty i {
+  font-size: 64px;
+  margin-bottom: 20px;
+  color: #e5e7eb;
+}
+
+.cart-item {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  background: #f9fafb;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.cart-item-image {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  color: var(--primary);
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.cart-item-info p {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.cart-item-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.cart-item-remove {
+  background: #fee2e2;
+  color: #ef4444;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-item-remove:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.cart-footer {
+  padding: 25px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.cart-total span:last-child {
+  font-weight: 800;
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.cart-footer .btn-primary {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+}
+
+/* Product Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+.modal-close:hover {
+  background: #f3f4f6;
+  color: var(--text-dark);
+}
+
+.modal-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-image {
+  background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  min-height: 400px;
+}
+
+.modal-image i {
+  font-size: 150px;
+  color: var(--primary);
+}
+
+.modal-info {
+  padding: 40px;
+}
+
+.modal-info h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.modal-info .store-type {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.modal-info .rating {
+  display: inline-flex;
+  margin-bottom: 20px;
+}
+
+.modal-description {
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.products-list {
+  margin-bottom: 25px;
+}
+
+.products-list h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.product-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background: #f9fafb;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.product-item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-item-info i {
+  color: var(--primary);
+}
+
+.product-item-price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.add-to-cart-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.1);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+  padding: 16px;
+  font-size: 16px;
+}
+
+/* Footer */
+footer {
+  background: var(--text-dark);
+  color: white;
+  padding: 60px 40px 30px;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand p {
+  color: #9ca3af;
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--primary-light);
+}
+
+.footer-links a {
+  display: block;
+  color: #9ca3af;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid #374151;
+  padding-top: 30px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .stores-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .modal-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stores-container {
+    grid-template-columns: 1fr;
+    padding: 0 20px 60px;
+  }
+  
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-header h1 {
+    font-size: 32px;
+  }
+  
+  .filter-section {
+    margin: -20px 20px 30px;
+  }
+  
+  .cart-sidebar {
+    width: 100%;
+    left: -100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <a href="optic-home.html" class="logo">
+      <i class="fas fa-eye"></i>
+      <span>optic-vision.dz</span>
+    </a>
+    <nav>
+      <a href="optic-home.html">الرئيسية</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="stores.html" class="active">محلات النظارات</a>
+      <a href="consultation.html">الاستشارات</a>
+      <a href="news.html">الأخبار</a>
+      <a href="login.html">تسجيل الدخول</a>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="page-header">
+  <h1><i class="fas fa-store"></i> محلات النظارات</h1>
+  <p>اكتشف أفضل المحلات واطلب نظاراتك مع توصيل مجاني</p>
+</section>
+
+<section class="filter-section">
+  <div class="filter-grid">
+    <div class="filter-group">
+      <label>الولاية</label>
+      <select id="stateFilter">
+        <option value="">جميع الولايات</option>
+        <option value="الجزائر">الجزائر العاصمة</option>
+        <option value="وهران">وهران</option>
+        <option value="قسنطينة">قسنطينة</option>
+        <option value="باتنة">باتنة</option>
+        <option value="عنابة">عنابة</option>
+        <option value="بجاية">بجاية</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>نوع النظارات</label>
+      <select id="typeFilter">
+        <option value="">جميع الأنواع</option>
+        <option value="طبية">نظارات طبية</option>
+        <option value="شمسية">نظارات شمسية</option>
+        <option value="رياضية">نظارات رياضية</option>
+        <option value="أطفال">نظارات أطفال</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>نطاق السعر</label>
+      <select id="priceFilter">
+        <option value="">أي سعر</option>
+        <option value="low">أقل من 5000 دج</option>
+        <option value="medium">5000 - 15000 دج</option>
+        <option value="high">أكثر من 15000 دج</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>البحث</label>
+      <input type="text" id="searchFilter" placeholder="ابحث باسم المحل...">
+    </div>
+    
+    <button class="filter-btn" onclick="filterStores()">
+      <i class="fas fa-filter"></i>
+      تصفية
+    </button>
+  </div>
+</section>
+
+<section class="stores-container" id="storesContainer">
+  <!-- Stores will be loaded here -->
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> سلة التسوق</h3>
+    <button class="cart-close" onclick="toggleCart()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-basket"></i>
+      <p>السلة فارغة</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>المجموع:</span>
+      <span id="cartTotal">0 دج</span>
+    </div>
+    <button class="btn btn-primary" onclick="checkout()">
+      <i class="fas fa-credit-card"></i>
+      إتمام الشراء
+    </button>
+  </div>
+</div>
+
+<!-- Store Modal -->
+<div class="modal-overlay" id="storeModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="modal-content" id="modalContent">
+      <!-- Modal content will be loaded here -->
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3><i class="fas fa-eye"></i> optic-vision.dz</h3>
+      <p>منصتك الموثوقة لصحة العيون في الجزائر.</p>
+    </div>
+    <div class="footer-links">
+      <h4>روابط سريعة</h4>
+      <a href="optic-home.html">الرئيسية</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="stores.html">المحلات</a>
+    </div>
+    <div class="footer-links">
+      <h4>الخدمات</h4>
+      <a href="consultation.html">استشارة طبية</a>
+      <a href="stores.html">شراء نظارات</a>
+    </div>
+    <div class="footer-links">
+      <h4>تواصل معنا</h4>
+      <a href="mailto:contact@optic-vision.dz">contact@optic-vision.dz</a>
+      <a href="tel:+213550000000">+213 550 00 00 00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 optic-vision.dz - جميع الحقوق محفوظة 🇩🇿</p>
+  </div>
+</footer>
+
+<script>
+// Extended stores data with products
+const storesData = [
+  {
+    id: 1,
+    name: "Optic Premium",
+    type: "نظارات طبية",
+    state: "الجزائر",
+    rating: 4.9,
+    reviews: 234,
+    featured: true,
+    features: ["توصيل مجاني", "ضمان سنة", "فحص مجاني"],
+    products: [
+      { name: "نظارات طبية Ray-Ban", price: 12000 },
+      { name: "عدسات طبية", price: 3500 },
+      { name: "نظارات شمسية", price: 8500 }
+    ]
+  },
+  {
+    id: 2,
+    name: "Vision Center",
+    type: "نظارات شمسية",
+    state: "وهران",
+    rating: 4.7,
+    reviews: 189,
+    featured: false,
+    features: ["توصيل مجاني", "عروض يومية"],
+    products: [
+      { name: "نظارات شمسية Oakley", price: 15000 },
+      { name: "نظارات رياضية", price: 11000 },
+      { name: "نظارات أطفال", price: 4500 }
+    ]
+  },
+  {
+    id: 3,
+    name: "Eye Fashion",
+    type: "نظارات طبية",
+    state: "قسنطينة",
+    rating: 4.8,
+    reviews: 156,
+    featured: true,
+    features: ["توصيل مجاني", "ضمان سنتين", "تقسيط"],
+    products: [
+      { name: "نظارات Gucci", price: 25000 },
+      { name: "عدسات لاصقة", price: 2000 },
+      { name: "نظارات طبية", price: 8000 }
+    ]
+  },
+  {
+    id: 4,
+    name: "Sun Optic",
+    type: "نظارات شمسية",
+    state: "باتنة",
+    rating: 4.6,
+    reviews: 98,
+    featured: false,
+    features: ["توصيل مجاني", "خصومات 20%"],
+    products: [
+      { name: "نظارات شمسية Polaroid", price: 6500 },
+      { name: "نظارات رياضية", price: 9000 },
+      { name: "حامل نظارات", price: 1500 }
+    ]
+  },
+  {
+    id: 5,
+    name: "Kids Vision",
+    type: "نظارات أطفال",
+    state: "عنابة",
+    rating: 4.9,
+    reviews: 145,
+    featured: false,
+    features: ["توصيل مجاني", "ضمان كسر", "هدايا مجانية"],
+    products: [
+      { name: "نظارات أطفال طبية", price: 5500 },
+      { name: "نظارات أطفال شمسية", price: 3500 },
+      { name: "حبل نظارات", price: 800 }
+    ]
+  },
+  {
+    id: 6,
+    name: "Sport Eye",
+    type: "نظارات رياضية",
+    state: "بجاية",
+    rating: 4.5,
+    reviews: 87,
+    featured: false,
+    features: ["توصيل مجاني", "ضمان رياضي"],
+    products: [
+      { name: "نظارات رياضية Nike", price: 18000 },
+      { name: "نظارات سباحة", price: 4500 },
+      { name: "نظارات دراجات", price: 12000 }
+    ]
+  }
+];
+
+let cart = [];
+let filteredStores = [...storesData];
+
+function renderStores(stores) {
+  const container = document.getElementById('storesContainer');
+  
+  if (stores.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column: 1/-1; text-align: center; padding: 60px;">
+        <i class="fas fa-store-slash" style="font-size: 64px; color: #d1d5db; margin-bottom: 20px;"></i>
+        <h3 style="color: #6b7280; margin-bottom: 10px;">لا توجد نتائج</h3>
+        <p style="color: #9ca3af;">جرب تغيير معايير البحث</p>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = stores.map(store => `
+    <div class="store-card">
+      ${store.featured ? '<span class="store-badge featured"><i class="fas fa-crown"></i> مميز</span>' : '<span class="store-badge"><i class="fas fa-check-circle"></i> موثق</span>'}
+      
+      <div class="store-image">
+        <i class="fas fa-store"></i>
+      </div>
+      
+      <div class="store-info">
+        <div class="store-header">
+          <h3>${store.name}</h3>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <span>${store.rating}</span>
+          </div>
+        </div>
+        
+        <p class="store-type">${store.type}</p>
+        <p class="location"><i class="fas fa-map-marker-alt"></i> ${store.state}</p>
+        
+        <div class="store-features">
+          ${store.features.map(f => `<span class="feature-tag"><i class="fas fa-check"></i> ${f}</span>`).join('')}
+        </div>
+        
+        <div class="store-actions">
+          <button class="btn btn-primary" onclick="openStoreModal(${store.id})">
+            <i class="fas fa-eye"></i> عرض المنتجات
+          </button>
+          <a href="#" class="btn btn-secondary">
+            <i class="fas fa-phone"></i> اتصل
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterStores() {
+  const state = document.getElementById('stateFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  const price = document.getElementById('priceFilter').value;
+  const search = document.getElementById('searchFilter').value.toLowerCase();
+  
+  filteredStores = storesData.filter(store => {
+    const matchState = !state || store.state === state;
+    const matchType = !type || store.type.includes(type);
+    const matchSearch = !search || store.name.toLowerCase().includes(search);
+    
+    return matchState && matchType && matchSearch;
+  });
+  
+  renderStores(filteredStores);
+}
+
+function openStoreModal(storeId) {
+  const store = storesData.find(s => s.id === storeId);
+  if (!store) return;
+  
+  const modalContent = document.getElementById('modalContent');
+  modalContent.innerHTML = `
+    <div class="modal-image">
+      <i class="fas fa-store"></i>
+    </div>
+    <div class="modal-info">
+      <h2>${store.name}</h2>
+      <p class="store-type">${store.type}</p>
+      <div class="rating">
+        <i class="fas fa-star"></i>
+        <span>${store.rating}</span>
+        <span style="color: #9ca3af; font-weight: 400;">(${store.reviews} تقييم)</span>
+      </div>
+      
+      <p class="modal-description">
+        ${store.name} من أفضل محلات النظارات في ${store.state}. 
+        نقدم مجموعة واسعة من النظارات الطبية والشمسية بأسعار تنافسية مع ضمان الجودة.
+      </p>
+      
+      <div class="products-list">
+        <h4>المنتجات المتوفرة</h4>
+        ${store.products.map((p, i) => `
+          <div class="product-item">
+            <div class="product-item-info">
+              <i class="fas fa-glasses"></i>
+              <span>${p.name}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+              <span class="product-item-price">${p.price.toLocaleString()} دج</span>
+              <button class="add-to-cart-btn" onclick="addToCart('${p.name}', ${p.price}, '${store.name}')">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal(); toggleCart();">
+          <i class="fas fa-shopping-cart"></i>
+          عرض السلة
+        </button>
+        <button class="btn btn-secondary" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+          إغلاق
+        </button>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('storeModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('storeModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+function addToCart(name, price, store) {
+  cart.push({ name, price, store });
+  updateCart();
+  
+  // Show notification
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    z-index: 4000;
+    animation: slideUp 0.3s ease;
+  `;
+  notification.innerHTML = '<i class="fas fa-check-circle"></i> تمت الإضافة للسلة';
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.remove();
+  }, 2000);
+}
+
+function updateCart() {
+  const cartCount = document.getElementById('cartCount');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  
+  cartCount.textContent = cart.length;
+  
+  if (cart.length === 0) {
+    cartItems.innerHTML = `
+      <div class="cart-empty">
+        <i class="fas fa-shopping-basket"></i>
+        <p>السلة فارغة</p>
+      </div>
+    `;
+    cartTotal.textContent = '0 دج';
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  
+  cartItems.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+      <div class="cart-item-image">
+        <i class="fas fa-glasses"></i>
+      </div>
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>${item.store}</p>
+        <span class="cart-item-price">${item.price.toLocaleString()} دج</span>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${index})">
+        <i class="fas fa-trash"></i>
+      </button>
+    </div>
+  `).join('');
+  
+  cartTotal.textContent = total.toLocaleString() + ' دج';
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('active');
+  document.getElementById('cartOverlay').classList.toggle('active');
+  document.body.style.overflow = document.getElementById('cartSidebar').classList.contains('active') ? 'hidden' : 'auto';
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert('السلة فارغة!');
+    return;
+  }
+  
+  alert('سيتم تحويلك لصفحة الدفع...\\n(هذه نسخة تجريبية)');
+}
+
+// Close modal on overlay click
+document.getElementById('storeModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
+// Initialize
+renderStores(storesData);
+</script>
+
+</body>
+</html>'''
+
